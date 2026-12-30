@@ -29,32 +29,9 @@
 #stop.immersive .progress { color: #fff; }
 #stop.immersive .icon-btn { background: var(--glass); color: #fff; border-color: var(--glass-line); }
 
-/* ---------- 開場：廟的照片像一張貼在紙上的相片 ---------- */
-#intro { background: var(--om-paper2); color: var(--om-ink); }
-#intro::after { content: ""; position: absolute; inset: 7px; border: 2.5px solid var(--om-ink); outline: 1px solid var(--om-ink); outline-offset: -7px; pointer-events: none; }
-/* 廟是主角：照片裁到整座廟；導覽員縮小站在左下角，招呼放照片下面，都不可擋到廟 */
-#intro { --ph: clamp(200px, 40dvh, 420px); }
-.intro-bg { inset: var(--pt, 168px) 26px auto; height: var(--ph); background-size: auto 128%; background-position: 50% 48%; border: 8px solid var(--om-white); outline: var(--om-line); rotate: -1deg; animation: none; }
-.intro-content { display: grid; grid-template-columns: 38% 1fr; grid-template-rows: auto auto auto auto auto auto auto 1fr; align-content: start; justify-items: center; }
-.intro-content > * { grid-column: 1 / -1; }
-.intro-guide { grid-area: 4 / 1 / 6 / 2; justify-self: center; align-self: end; height: clamp(150px, 24dvh, 240px); max-height: none; max-width: 100%; margin: 0; }
-.intro-tag { grid-area: 4 / 2; justify-self: start; margin: calc(var(--ph) + 22px) 0 0 4px; padding: 6px 16px; min-height: 46px; }
-.intro-tag img { display: none; }
-.intro-tag::before { content: ""; position: absolute; left: -8px; top: 50%; width: 12px; height: 12px; background: inherit; border: var(--om-line); border-width: 0 0 2px 2px; transform: translateY(-50%) rotate(45deg); }
-#introVoice { grid-area: 5 / 2; justify-self: start; align-self: start; margin: 10px 0 0 4px; }
-#startBtn { margin-top: 12px; }
-.etiquette { margin-top: 12px; }
-@media (max-height: 750px) { #intro { --pt: 138px; --ph: 34dvh; } .intro-content { padding-top: 22px; padding-bottom: 14px; } #intro h1 { font-size: 36px; } }
-.intro-bg::after { background: none; }
-.eyebrow { color: var(--om-red); font-weight: 700; }
-#intro h1 { color: var(--om-ink); text-shadow: none; }
-.sub { color: var(--om-soft); text-shadow: none; }
-.intro-guide { filter: var(--om-cut); }
-.intro-tag { background: var(--om-white); color: var(--om-ink); border: var(--om-line); border-radius: var(--om-r); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.intro-tag small { color: var(--om-red); }
-#introVoice { background: var(--om-paper); color: var(--om-ink); border-color: var(--om-ink); }
-.etiquette { color: var(--om-soft); }
-.link-btn { color: var(--om-ink); }
+/* ---------- 開場：沿用初版（整張廟當深色背景、導覽員站中間、黃色按鈕），這裡只把通用按鈕樣式還原 ---------- */
+#startBtn { background: var(--gold); color: var(--ink); border: 0; border-radius: 999px; box-shadow: 0 4px 0 #a97c1c; }
+#startBtn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a97c1c; }
 
 /* ---------- 地圖與站點：沒去過是墨圈號碼，去過蓋紅印 ---------- */
 .ov-temple { border: var(--om-line); border-radius: 4px; box-shadow: none; }
