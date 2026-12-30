@@ -1,14 +1,15 @@
 // TempleGo 離線快取
 // ⚠️ 新增或改名圖片時：把路徑加進 PRECACHE，並把 VERSION 加 1，遊客手機才會更新快取
-const VERSION = "v6";
-const CACHE = `zhiyong-templego-${VERSION}`;
-const FONT_CACHE = "zhiyong-templego-fonts";
+const VERSION = "v1";
+const CACHE = `templego2-${VERSION}`;
+const FONT_CACHE = "templego2-fonts";
 
 const PRECACHE = [
   "./",
   "index.html",
   "manifest.webmanifest",
   "css/style.css",
+  "css/oldmap.css",
   "js/data.js",
   "js/app.js",
   "js/sfx.js",
@@ -73,7 +74,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("zhiyong-templego-") && k !== CACHE && k !== FONT_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("templego2-") && k !== CACHE && k !== FONT_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

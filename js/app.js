@@ -3,7 +3,14 @@
   const $ = (id) => document.getElementById(id);
 
   // ---------- 印章存檔（失敗也不影響使用） ----------
-  const STAMP_KEY = "zhiyong-templego-stamps";
+  // 墨線圖示，取代 emoji
+  const ICO = {
+    on: '<path d="M4 9v6h4l5 4V5L8 9zM16.5 9q2 3 0 6M19 6.5q4 5.5 0 11"/>', off: '<path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/>',
+    find: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>', ask: '<path d="M4 5h16v11h-9l-4 4v-4H4zM10 9q0-1.5 2-1.5T14 9q0 1-2 2M12 13.3v.1"/>',
+    look: '<path d="M12 20V5M6 11l6-6 6 6"/>', turn: '<path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/>', time: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+  };
+  const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[n]}</svg>`;
+  const STAMP_KEY = "templego2-stamps";
   const loadStamps = () => {
     try { return JSON.parse(localStorage.getItem(STAMP_KEY)) || []; } catch { return []; }
   };
@@ -29,7 +36,7 @@
   // 語音檔：assets/voice/<句子 SHA-1 前 12 碼>.mp3，清單在 assets/voice/index.json（tools/voice/ 產生）
   // 先找整段一個檔（語氣連貫）；沒有再拆成句子依序播放。台詞改了雜湊就對不上，那段就不出聲（不會唸錯）
   // 志永哥的聲音是 AI 合成，經本人同意使用；開關預設關閉，免得在廟裡突然出聲
-  const VOICE_KEY = "zhiyong-templego-voice";
+  const VOICE_KEY = "templego2-voice";
   const voice = { on: false, asked: false, have: null, audio: new Audio(), token: 0, urls: new Map(), now: null, then: null, unlocked: false };
   try { const v = localStorage.getItem(VOICE_KEY); voice.on = v === "1"; voice.asked = v !== null; } catch { voice.asked = true; }
   voice.audio.preload = "auto";
@@ -136,7 +143,7 @@
     if (!quiet) { voice.asked = true; $("voiceAsk").hidden = true; try { localStorage.setItem(VOICE_KEY, on ? "1" : "0"); } catch {} }   // quiet：只是開頁時套用上次的設定，不算回答過
     document.querySelectorAll(".voice-btn").forEach((b) => {
       b.setAttribute("aria-pressed", String(on));
-      b.textContent = (on ? "🔊" : "🔇") + (b.id === "introVoice" ? (on ? " 志永哥的聲音：開" : " 點我，聽志永哥說話") : "");
+      b.innerHTML = ico(on ? "on" : "off") + (b.id === "introVoice" ? (on ? " 志永哥的聲音：開" : " 點我，聽志永哥說話") : "");
       b.setAttribute("aria-label", on ? "關掉志永哥的聲音" : "聽志永哥說");
     });
     if (!on) return voiceStop();
@@ -303,7 +310,7 @@
       <p class="note">插畫、鳥瞰圖、正殿環景為本團隊繪製的示意圖，非實際比例。</p>
       <p class="note">導覽內容參考：邱民雄〈大茅埔泰興宮三山國王〉、徐登志〈犒將〉（教育部臺灣客語辭典）、《茅埔成庄》（臺中市文化局）、農業部〈我的幸福小地方〉、維基百科〈慶東泰興宮〉、東勢後生添手團〈泰興宮裝置藝術調查〉。</p>
       <p class="note">導覽員介紹：逢甲大學人文社會學院《農村慢時光：東勢大茅埔的農業故事》（2025）。</p>
-      <p class="note"><b>關於這個版本：</b>以 <a href="https://github.com/Pang-Yiyi/TempleGo" target="_blank" rel="noopener">Pang-Yiyi/TempleGo</a> 為基礎製作，只新增了更接近真人的志永哥語音和播放設定；其他資料、圖片和設計都依照原始專案。</p>
+      <p class="note"><b>關於這個版本：</b>以 <a href="https://github.com/Pang-Yiyi/TempleGo" target="_blank" rel="noopener">Pang-Yiyi/TempleGo</a> 為基礎製作，新增了更接近真人的志永哥語音，並把插畫和介面改成老地圖畫風（2.0 版）；台詞、故事資料和照片都依照原始專案，插畫的構圖也以原圖為底。</p>
       <p class="note">志永哥的語音是用本人現場錄音當樣本，以 AI（VoxCPM2，用本人錄音微調）合成，不是本人逐句錄製。</p>
       <p class="note">求籤音效（CC0，經剪輯）：搖籤筒與出籤取自 al.barbosa〈<a href="https://freesound.org/s/149070/" target="_blank" rel="noopener">Ama Temple Ceremony with Omikuji</a>〉（澳門媽閣廟）；擲筊取自 Rvgerxini〈<a href="https://freesound.org/s/462109/" target="_blank" rel="noopener">Dropping pencil</a>〉；翻紙取自 Beussa〈<a href="https://freesound.org/s/749880/" target="_blank" rel="noopener">Page turned</a>〉。磬聲為程式合成。</p>`;
   }
@@ -312,7 +319,7 @@
   // ---------- 致謝卡：謝謝大茅埔調查團 ----------
   // 第一次走完六站、回到地圖時自動跳一次；開場的「致謝」隨時可以打開
   const TK = T.thanks;
-  const THANKS_KEY = "zhiyong-templego.thanksSeen";
+  const THANKS_KEY = "templego2.thanksSeen";
   let thanksBack = null;
   function openThanks() {
     if (!TK) return;
@@ -381,7 +388,7 @@
     $("introGuide").classList.add("has-card");
     $("introGuide").onclick = openProfile;
     // 第一次按「開始導覽」先看小卡當自我介紹，之後就直接進總覽圖
-    const SEEN_KEY = "zhiyong-templego.profileSeen";
+    const SEEN_KEY = "templego2.profileSeen";
     $("startBtn").onclick = () => askFirst(() => {
       let seen = false;
       try { seen = localStorage.getItem(SEEN_KEY) === "1"; } catch {}
@@ -464,7 +471,7 @@
     const done = new Set(loadStamps());
     const ready = T.stops.filter((s) => s.ready);
     const got = ready.filter((s) => done.has(s.id)).length;
-    $("mapStamps").textContent = got === ready.length ? "🏅 完成卡" : `印章 ${got} / ${ready.length} ›`;
+    $("mapStamps").textContent = got === ready.length ? "完成卡" : `印章 ${got} / ${ready.length} ›`;
     $("mapStamps").classList.toggle("complete", got === ready.length);
     swapImg($("mapGuideImg"), T.guide.poses[got === ready.length ? "yeah" : "default"] || T.guide.poses.default);
     typeText($("mapLine"), fill(got === ready.length && T.map.doneSay ? T.map.doneSay : T.map.say), $("mapGuideImg"));
@@ -490,7 +497,7 @@
       b.style.setProperty("--d", `${(s.pin.n - 1) * 0.08}s`);
       b.style.left = s.pin.x + "%";
       b.style.top = s.pin.y + "%";
-      b.innerHTML = `<span class="dot">${state === "done" ? "✓" : s.pin.n}</span><span class="tag">${s.title}</span>`;
+      b.innerHTML = `<span class="dot">${state === "done" ? "到" : s.pin.n}</span><span class="tag">${s.title}</span>`;
       b.onclick = () => openPin(i);
       $("mapWrap").appendChild(b);
     });
@@ -509,11 +516,11 @@
     $("pinThumb").hidden = !thumb;
     const n = (t) => s.script.filter((l) => l.type === t).length;
     const chips = [
-      n("explore") && `🔍 找細節 ${n("explore")} 次`,
-      (n("choice") + n("quiz")) && `❓ 問答 ${n("choice") + n("quiz")} 題`,
-      n("lookup") && `👀 抬頭看 ${n("lookup")} 次`,
-      (s.pano || s.script.some((l) => l.scene === "pano")) && "🔄 可轉動環景",
-      `⏱ 約 ${Math.max(2, Math.round(s.script.length * 0.3))} 分鐘`,
+      n("explore") && `${ico("find")} 找細節 ${n("explore")} 次`,
+      (n("choice") + n("quiz")) && `${ico("ask")} 問答 ${n("choice") + n("quiz")} 題`,
+      n("lookup") && `${ico("look")} 抬頭看 ${n("lookup")} 次`,
+      (s.pano || s.script.some((l) => l.scene === "pano")) && `${ico("turn")} 可轉動環景`,
+      `${ico("time")} 約 ${Math.max(2, Math.round(s.script.length * 0.3))} 分鐘`,
     ].filter(Boolean);
     $("pinMeta").innerHTML = chips.map((c) => `<span>${c}</span>`).join("");
     const done = loadStamps().includes(s.id);
@@ -611,6 +618,7 @@
   function playStep() {
     imageLoading = false;
     const l = line();
+    $("choice").hidden = true; if (document.querySelector(".hotspot.right")) clearHotspots();   // 上一題沒收完的先收掉
     if (!l) return finishStop();
     setPose(l.pose);
     if (l.image && (l.image !== currentImage || sceneMode !== "image")) {
@@ -896,7 +904,7 @@
         cheer();
         say(fill(l.right));
         openSheet(h, fill(l.right));   // 先說「答對」，再接著介紹
-        setTimeout(clearHotspots, 600);
+        { const at = step; setTimeout(() => { if (step === at) clearHotspots(); }, 600); }
       } else {
         el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
         say(fill(l.wrong));
@@ -933,7 +941,7 @@
           mode = "talk";
           cheer();
           say(fill(l.right));
-          setTimeout(() => (box.hidden = true), 700);
+          { const at = step; setTimeout(() => { if (step === at) box.hidden = true; }, 700); }
         } else {
           b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong");
           say(fill(l.wrong));
@@ -1007,7 +1015,7 @@
     const got = saveStamp(s.id);
     const total = T.stops.filter((x) => x.ready).length;
     $("stampMsg").innerHTML = got >= total
-      ? `🎉 恭喜！${total} 枚印章全部收集完成<br>謝謝你走完泰興宮！`
+      ? `恭喜！${total} 枚印章全部收集完成<br>謝謝你走完泰興宮！`
       : `已收集 <b>${got}</b> / ${total} 枚印章`;
     const complete = got >= total;
     if (complete && !store.get(DONE_KEY)) store.set(DONE_KEY, new Date().toISOString());
@@ -1026,7 +1034,7 @@
     }
     $("stampLayer").querySelectorAll(".confetti").forEach((c) => c.remove());
     if (complete && !reduceMotion) {
-      const colors = ["#e3b54a", "#d9382c", "#f6e7c1", "#6fae3e", "#4f97c4"];
+      const colors = ["#e7b44a", "#a8432e", "#fffaf0", "#6f9466", "#9cc3c4"];
       for (let k = 0; k < 40; k++) {
         const c = document.createElement("i");
         c.className = "confetti";
@@ -1228,7 +1236,7 @@
       <path d="M93 47 l5 -4 M93 47 l5 1" stroke="#d94a3a" stroke-width="1.5" stroke-linecap="round"/>`,
   };
   const iconSvg = (k, cls = "") => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">${ICONS[k] || ""}</svg>`;
-  const WX_COLOR = { "木": "#4f7a2c", "火": "#c2401c", "土": "#a8742a", "金": "#9a7b1c", "水": "#2f73a6" };
+  const WX_COLOR = { "木": "#466d27", "火": "#a93614", "土": "#855619", "金": "#74590c", "水": "#2f73a6" };
 
   // 本命天干：出生年尾數 4 = 甲、5 = 乙……3 = 癸
   const bornGan = (d) => GAN[(d + 6) % 10];
@@ -1261,7 +1269,7 @@
   const qPose = (p) => swapImg($("qianGuide"), T.guide.poses[p] || T.guide.poses.default);
   const qClose = () => { motionStop(); $("qianLayer").hidden = true; voiceRest(); };
   // 籤紙上的小喇叭：想聽哪一段就點哪一段
-  const sayBtn = (t) => `<button class="say-btn" type="button" data-say="${esc(t)}" aria-label="聽志永哥說這一段">🔊</button>`;
+  const sayBtn = (t) => `<button class="say-btn" type="button" data-say="${esc(t)}" aria-label="聽志永哥說這一段">${ico("on")}</button>`;
   $("qianStage").addEventListener("click", (e) => { const b = e.target.closest(".say-btn"); if (b) { voiceUnlock(); speak(b.dataset.say, true); } });
   const poemText = (sg) => sg.poem.map((l, i) => l + (i % 2 ? "。" : "，")).join("");
 
@@ -1307,7 +1315,7 @@
 
   // ---------- 求籤音效 ----------
   // 聲音在 js/sfx.js 合成（不放音效檔）；預設關閉，免得在殿內突然出聲
-  const SFX_KEY = "zhiyong-templego-sfx";
+  const SFX_KEY = "templego2-sfx";
   const sfx = { on: false, asked: false, ctx: null, kit: null };
   try { const v = localStorage.getItem(SFX_KEY); sfx.on = v === "1"; sfx.asked = v !== null; } catch { sfx.asked = true; }
   function sfxCtx() {
@@ -1344,7 +1352,7 @@
     const b = $("qianSfx");
     b.setAttribute("aria-pressed", String(sfx.on));
     b.setAttribute("aria-label", sfx.on ? "關掉音效" : "開啟音效");
-    b.innerHTML = `<span aria-hidden="true">${sfx.on ? "🔊" : "🔇"}</span>音效`;
+    b.innerHTML = `<span aria-hidden="true">${ico(sfx.on ? "on" : "off")}</span>音效`;
   }
   function setSfx(on) {
     sfx.on = on; sfx.asked = true;
@@ -1646,10 +1654,10 @@
     const footTop = noteTop + noteH + 44;
     const QH = footTop + 34 + QR + 70;
     c.width = QW; c.height = QH; g = c.getContext("2d");
-    const red = "#7a1712", col = WX_COLOR[sg.wx];
-    g.fillStyle = red; g.fillRect(0, 0, QW, QH);
-    g.fillStyle = "#f4e7c8"; rrect(g, 36, 36, QW - 72, QH - 72, 24); g.fill();
-    g.strokeStyle = "#e3b54a"; g.lineWidth = 4; rrect(g, 56, 56, QW - 112, QH - 112, 14); g.stroke();
+    const red = "#a8432e", col = WX_COLOR[sg.wx];
+    g.fillStyle = "#efe3c4"; g.fillRect(0, 0, QW, QH);
+    g.fillStyle = "#fffaf0"; rrect(g, 36, 36, QW - 72, QH - 72, 6); g.fill(); g.strokeStyle = "#2b2118"; g.lineWidth = 8; g.stroke();
+    g.strokeStyle = "#a8432e"; g.lineWidth = 3; rrect(g, 56, 56, QW - 112, QH - 112, 3); g.stroke();
 
     g.textAlign = "center"; g.textBaseline = "alphabetic";
     g.fillStyle = "#6d5c4f"; g.font = `500 32px ${SANS}`; g.fillText("大 茅 埔 山 水 籤", QW / 2, 140);
@@ -1718,7 +1726,7 @@
       ]);
     } catch {}
     const qr = await loadImg("assets/img/qr-site.png");
-    const red = "#7a1712", ink = "#1d1410", muted = "#6d5c4f", green = "#4f6b3a";
+    const red = "#a8432e", ink = "#1d1410", muted = "#6d5c4f", green = "#4f6b3a";
     const a = document.createElement("canvas"); a.width = QW; a.height = 4000;
     const g = a.getContext("2d");
     const lines = (font, text, w) => { g.font = font; return wrapText(g, text, w); };
@@ -1806,9 +1814,9 @@
     // 鋪底色、紅框，再把內容貼上去
     const c = document.createElement("canvas"); c.width = QW; c.height = QH;
     const b = c.getContext("2d");
-    b.fillStyle = red; b.fillRect(0, 0, QW, QH);
-    b.fillStyle = "#f4e7c8"; rrect(b, 36, 36, QW - 72, QH - 72, 24); b.fill();
-    b.strokeStyle = "#e3b54a"; b.lineWidth = 4; rrect(b, 56, 56, QW - 112, QH - 112, 14); b.stroke();
+    b.fillStyle = "#efe3c4"; b.fillRect(0, 0, QW, QH);
+    b.fillStyle = "#fffaf0"; rrect(b, 36, 36, QW - 72, QH - 72, 6); b.fill(); b.strokeStyle = "#2b2118"; b.lineWidth = 8; b.stroke();
+    b.strokeStyle = "#a8432e"; b.lineWidth = 3; rrect(b, 56, 56, QW - 112, QH - 112, 3); b.stroke();
     b.drawImage(a, 0, 0);
     return new Promise((res) => c.toBlob(res, "image/png"));
   }
@@ -1855,8 +1863,8 @@
 
 
   // ---------- 集章卡（canvas 畫成 PNG，可分享或存檔） ----------
-  const DONE_KEY = "zhiyong-templego-complete";
-  const NAME_KEY = "zhiyong-templego-name";
+  const DONE_KEY = "templego2-complete";
+  const NAME_KEY = "templego2-name";
   const store = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
     set: (k, v) => { try { localStorage.setItem(k, v); } catch {} },
@@ -1879,7 +1887,7 @@
 
   function drawStamp(g, x, y, r, deg, word, seed) {
     g.save(); g.translate(x, y); g.rotate(deg * Math.PI / 180);
-    const ink = "rgba(200,42,32,.92)";
+    const ink = "rgba(168,67,46,.92)";
     g.fillStyle = "rgba(217,56,44,.07)"; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
     g.strokeStyle = ink;
     g.lineWidth = 9; g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke();
@@ -1938,14 +1946,14 @@
     const c = document.createElement("canvas"); c.width = CW; c.height = CH;
     const g = c.getContext("2d");
     // 底：紅框＋米色紙＋金線
-    g.fillStyle = "#7a1712"; g.fillRect(0, 0, CW, CH);
-    g.fillStyle = "#fbf5e9"; rrect(g, 36, 36, CW - 72, CH - 72, 28); g.fill();
+    g.fillStyle = "#efe3c4"; g.fillRect(0, 0, CW, CH);
+    g.fillStyle = "#fffaf0"; rrect(g, 36, 36, CW - 72, CH - 72, 6); g.fill(); g.strokeStyle = "#2b2118"; g.lineWidth = 8; g.stroke();
     g.save(); rrect(g, 36, 36, CW - 72, CH - 72, 28); g.clip();
 
     g.textAlign = "center"; g.textBaseline = "alphabetic";
     g.fillStyle = "#6d5c4f"; g.font = `500 30px ${SANS}`;
     g.fillText("台中・東勢・大茅埔", CW / 2, 140);
-    g.fillStyle = "#7a1712"; g.font = `900 92px ${SERIF}`;
+    g.fillStyle = "#2b2118"; g.font = `900 92px ${SERIF}`;
     g.fillText(title, CW / 2, 250);
     g.fillStyle = "#1d1410"; g.font = `500 34px ${SANS}`;
     g.fillText(sub, CW / 2, 318);
@@ -1973,21 +1981,21 @@
       g.drawImage(guide, 250 - w / 2, baseY - h, w, h);
     }
     const bx = 430, by = 1004, bw = 570, bh = 150;
-    g.fillStyle = "#fff"; g.strokeStyle = "#7a1712"; g.lineWidth = 4;
+    g.fillStyle = "#fffaf0"; g.strokeStyle = "#2b2118"; g.lineWidth = 5;
     rrect(g, bx, by, bw, bh, 26); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(bx + 2, by + 60); g.lineTo(bx - 30, by + 88); g.lineTo(bx + 2, by + 96);
     g.fill(); g.beginPath(); g.moveTo(bx, by + 60); g.lineTo(bx - 30, by + 88); g.lineTo(bx, by + 96); g.stroke();
     g.textAlign = "left"; g.fillStyle = "#1d1410"; g.font = `600 36px ${SERIF}`;
     g.fillText(say[0], bx + 32, by + 64); g.fillText(say[1], bx + 32, by + 116);
 
-    g.fillStyle = "#7a1712"; g.font = `900 46px ${SERIF}`;
+    g.fillStyle = "#a8432e"; g.font = `900 46px ${SERIF}`;
     g.fillText(who, bx + 4, 1222, bw);
     g.fillStyle = "#6d5c4f"; g.font = `500 28px ${SANS}`;
     g.fillText(`${fmtDate(date)}${complete ? " 完成" : ""}　｜　泰興宮手機導覽`, bx + 4, 1268, bw);
     g.restore();
 
     // 金色內框
-    g.strokeStyle = "#e3b54a"; g.lineWidth = 4; rrect(g, 54, 54, CW - 108, CH - 108, 18); g.stroke();
+    g.strokeStyle = "#a8432e"; g.lineWidth = 3; rrect(g, 56, 56, CW - 112, CH - 112, 3); g.stroke();
 
     const blob = await new Promise((res) => c.toBlob(res, "image/png"));
     if (token !== card.token || !blob) return;

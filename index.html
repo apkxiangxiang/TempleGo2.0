@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#15120f">
-  <title>泰興宮導覽</title>
+  <meta name="theme-color" content="#f6ecd2">
+  <title>泰興宮導覽 2.0</title>
   <meta name="description" content="跟著在地人，看見東勢大茅埔泰興宮的細節">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="泰興宮導覽">
+  <meta name="apple-mobile-web-app-title" content="泰興宮 2.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/oldmap.css">
 </head>
 <body>
   <main id="app">
@@ -73,7 +74,7 @@
         <p>志永哥會一路用說的帶你逛，介紹、問答和求籤都有聲音。聲音是 AI 依志永哥本人的錄音合成，經本人同意使用。<br>在殿內請把音量調小，或戴上耳機。</p>
         <button class="btn primary" id="voiceYes">聽志永哥說</button>
         <button class="btn ghost-dark" id="voiceNo">先不用</button>
-        <p class="sfx-ask-note">之後隨時可以點 🔇 切換</p>
+        <p class="sfx-ask-note">之後隨時可以點喇叭圖示切換</p>
       </div>
       <div class="sheet" id="campSheet" hidden>
         <div class="say-head"><h3 id="campTitle"></h3><button class="voice-btn" type="button" aria-pressed="false" aria-label="聽志永哥說" hidden>🔇</button></div>

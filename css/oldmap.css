@@ -1,0 +1,156 @@
+/* 老地圖畫風：接在 style.css 後面載入；拿掉這個檔就回到原樣。
+   規則：照片＝現在（控制鈕浮在照片上，維持深色半透明）；其他畫面一律米紙、墨線、廟紅。 */
+:root {
+  --om-paper: #f6ecd2; --om-paper2: #efe3c4; --om-white: #fffaf0;
+  --om-ink: #2b2118; --om-soft: #5a4632; --om-red: #a8432e; --om-gold: #e7b44a; --om-green: #3d6b4c;
+  --om-line: 2px solid var(--om-ink); --om-r: 5px;
+}
+#app { background: var(--om-paper2); color: var(--om-ink); }
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 按鈕 ---------- */
+.btn, .sheet .btn, .btn.primary, .profile-card .btn {
+  background: var(--om-red); color: var(--om-white); border: var(--om-line); border-radius: var(--om-r); box-shadow: none;
+}
+.btn.primary:active { transform: translateY(2px); box-shadow: none; }
+.btn.ghost, .btn.ghost-dark, .sheet .btn.ghost-dark { background: transparent; color: var(--om-ink); border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+.sheet .btn:disabled { background: #d8cdb6; color: var(--om-soft); }
+.icon-btn { background: transparent; color: var(--om-ink); border: 1.5px solid var(--om-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.voice-btn { color: var(--om-ink); border-color: var(--om-ink); background: transparent; }
+.voice-btn[aria-pressed="true"] { background: var(--om-gold); border-color: var(--om-ink); }
+.profile-card .voice-btn { color: var(--om-ink); border-color: var(--om-ink); }
+
+/* ---------- 標題列 ---------- */
+.topbar, .qian-top { background: var(--om-paper); color: var(--om-ink); border-bottom: var(--om-line); }
+.topbar h2, .qian-top h2 { font-weight: 900; }
+.progress { color: var(--om-soft); }
+.stamp-chip, .stamp-chip.complete { background: var(--om-red); color: var(--om-white); border: 1.5px solid var(--om-ink); border-radius: 4px; font-weight: 700; }
+#stop.immersive .topbar { background: none; color: #fff; border: 0; }
+#stop.immersive .progress { color: #fff; }
+#stop.immersive .icon-btn { background: var(--glass); color: #fff; border-color: var(--glass-line); }
+
+/* ---------- 開場：廟的照片像一張貼在紙上的相片 ---------- */
+#intro { background: var(--om-paper2); color: var(--om-ink); }
+#intro::after { content: ""; position: absolute; inset: 7px; border: 2.5px solid var(--om-ink); outline: 1px solid var(--om-ink); outline-offset: -7px; pointer-events: none; }
+.intro-bg { inset: 172px 30px auto; height: 38dvh; border: 9px solid var(--om-white); outline: var(--om-line); rotate: -1.2deg; animation: none; }
+.intro-bg::after { background: none; }
+.eyebrow { color: var(--om-red); font-weight: 700; }
+#intro h1 { color: var(--om-ink); text-shadow: none; }
+.sub { color: var(--om-soft); text-shadow: none; }
+.intro-guide { filter: var(--om-cut); }
+.intro-tag { background: var(--om-white); color: var(--om-ink); border: var(--om-line); border-radius: var(--om-r); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.intro-tag img { border: 1.5px solid var(--om-ink); background: var(--om-paper); animation: none; }
+.intro-tag small { color: var(--om-red); }
+#introVoice { background: var(--om-paper); color: var(--om-ink); border-color: var(--om-ink); }
+.etiquette { color: var(--om-soft); }
+.link-btn { color: var(--om-ink); }
+
+/* ---------- 地圖與站點：沒去過是墨圈號碼，去過蓋紅印 ---------- */
+.ov-temple { border: var(--om-line); border-radius: 4px; box-shadow: none; }
+.map-area { background: var(--om-paper2); place-items: start center; }
+.pin .dot { background: var(--om-paper); color: var(--om-ink); border: 2.5px solid var(--om-ink); font: 900 17px var(--serif); box-shadow: none; }
+.pin.ready .dot::after { border-color: var(--om-red); }
+.pin.soon .dot { background: #d8cdb6; color: var(--om-soft); }
+.pin.done .dot { background: var(--om-red); color: var(--om-white); border: 2px solid var(--om-white); outline: 2px solid var(--om-red); border-radius: 5px; transform: rotate(-7deg); }
+.pin .tag { background: var(--om-paper); color: var(--om-ink); border: 1.5px solid var(--om-ink); border-radius: 3px; font: 900 12.5px var(--serif); box-shadow: none; }
+.route line { stroke: var(--om-red); stroke-width: 2.5; stroke-dasharray: 1 7; }
+.route line.walked { stroke: var(--om-red); stroke-dasharray: none; stroke-width: 3; }
+.qian-entry { background: var(--om-paper); color: var(--om-ink); border: var(--om-line); border-radius: 4px; box-shadow: none; font: 900 15px var(--serif); backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0 14px; top: auto; bottom: 10px; }
+.qian-entry::before { content: none; }
+
+/* ---------- 導覽員：真人照片，像剪下來貼在地圖上 ---------- */
+:root { --om-cut: drop-shadow(1.5px 0 0 #fffaf0) drop-shadow(-1.5px 0 0 #fffaf0) drop-shadow(0 -1.5px 0 #fffaf0) drop-shadow(0 0 1px #2b2118) drop-shadow(2px 2px 0 rgba(43,33,24,.35)); }
+.map-guide, .guide-panel, .qian-guide { background: var(--om-paper2); border-top: var(--om-line); }
+.guide { filter: var(--om-cut); bottom: -18px; }
+.bubble { background: var(--om-white); color: var(--om-ink); border: var(--om-line); border-radius: 6px; box-shadow: none; }
+.speaker { color: var(--om-red); font: 900 14px var(--serif); }
+.speaker.has-card { border-bottom-color: var(--om-red); }
+.next { color: var(--om-red); }
+.typing::after { background: var(--om-red); }
+
+/* ---------- 說明卡、選擇題、熱點 ---------- */
+.sheet { background: var(--om-paper); color: var(--om-ink); border-top: 2.5px solid var(--om-ink); border-radius: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.sheet h3 { color: var(--om-ink); }
+.credits-sheet a { color: var(--om-red); }
+.credits-sheet .note, .sfx-ask .sfx-ask-note { color: var(--om-soft); opacity: 1; }
+.pin-no { background: var(--om-paper); color: var(--om-ink); border: var(--om-line); font-family: var(--serif); }
+.pin-thumb { border: var(--om-line); outline: 5px solid var(--om-white); outline-offset: -7px; border-radius: 2px; margin: 0 0 14px; }
+.pin-meta { gap: 6px 16px; }
+.pin-meta span { background: none; border: 0; padding: 0; color: var(--om-soft); font-size: 14px; }
+.choice button { background: var(--om-white); color: var(--om-ink); border: var(--om-line); border-radius: var(--om-r); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.choice button.wrong { background: var(--om-red); color: var(--om-white); }
+.choice button.right { background: var(--om-green); color: var(--om-white); border-color: var(--om-ink); }
+.hotspot::before { background: var(--om-gold); border: 2.5px solid var(--om-ink); box-shadow: 0 0 0 2.5px var(--om-white); }
+.hotspot::after { border-color: var(--om-red); }
+.hotspot.seen::before { background: var(--om-white); }
+.hotspot.right::before { background: #7fb08d; }
+.counter { background: var(--om-paper); color: var(--om-ink); border: var(--om-line); border-radius: var(--om-r); backdrop-filter: none; -webkit-backdrop-filter: none; }
+#stop:not(.immersive) .scene { background: var(--om-paper2); }
+#stop:not(.immersive) .scene-shade { display: none; }
+#stop:not(.immersive) .gyro-btn, #stop:not(.immersive) .scene-hint { background: var(--om-white); color: var(--om-ink); border: 1.5px solid var(--om-ink); border-radius: var(--om-r); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.toast { background: var(--om-ink); color: var(--om-paper); border-radius: var(--om-r); border-color: var(--om-paper); }
+
+#stop:not(.immersive) .counter { top: auto; left: 12px; transform: none; bottom: calc(max(36dvh, 230px) + 12px); }   /* 不要壓到插畫上方的題籤 */
+.map-guide { height: 160px; }
+#overview .map-guide { height: 188px; }
+@media (max-height: 700px) {   /* 小手機：求籤鈕直放在旁邊民居上，不壓到地圖文字 */
+  .map-guide { height: 136px; }
+  .qian-entry { writing-mode: vertical-rl; top: 92px; bottom: auto; right: 6px; padding: 10px 0; min-height: 0; width: 34px; letter-spacing: .15em; }
+}
+
+/* ---------- 抬頭看、蓋章 ---------- */
+.lookup, .stamp-layer { background: rgba(239,227,196,.97); color: var(--om-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.lookup-icon { color: var(--om-red); }
+.stamp-layer p { color: var(--om-ink); }
+.stamp { color: var(--om-red); border-color: var(--om-red); background: rgba(168,67,46,.07); }
+
+/* ---------- 求籤 ---------- */
+.qian-layer { background: var(--om-paper2); color: var(--om-ink); }
+.sfx-btn, .sfx-btn[aria-pressed="true"] { background: transparent; color: var(--om-ink); border: 1.5px solid var(--om-ink); border-radius: var(--om-r); }
+.sfx-btn[aria-pressed="true"] { background: var(--om-gold); }
+.pick-head { color: var(--om-ink); text-shadow: none; }
+.pick-head span::before, .pick-head span::after { color: var(--om-red); opacity: 1; }
+.pick-head small, .motion-hint small, .qian-hint, .qian-kinds button small, .born-grid small { color: var(--om-soft); }
+.pick-glow { display: none; }
+.altar { background: var(--om-red); border: var(--om-line); border-radius: 2px; box-shadow: none; }
+.altar::before { border-color: var(--om-gold); }
+.altar span { color: var(--om-paper); opacity: 1; }
+.tube, .jiao { filter: none; }
+.tube > path, .tube > rect, .tube-sticks rect, .burner path, .burner circle, .jiao path:first-child { stroke: var(--om-ink); stroke-width: 3; stroke-linejoin: round; }
+.tube-sticks rect { stroke-width: 2; }
+.pick-tag, .pick-tube.lao .pick-tag { background: var(--om-paper); color: var(--om-ink); border: var(--om-line); box-shadow: inset 0 0 0 3px var(--om-paper), inset 0 0 0 4px var(--om-red); padding: 14px 8px 15px; }
+.pick-tag::before { background: var(--om-ink); }
+.pick-tube.chosen .pick-tag { background: var(--om-gold); color: var(--om-ink); }
+.pick-burner i { background: rgba(90,70,50,.45); }
+.motion-hint, .qian-num, .qian-ask, .jiao-result { color: var(--om-ink); }
+.jiao-result b { color: var(--om-red); }
+.shake-meter i { border-color: var(--om-ink); }
+.shake-meter i.on { background: var(--om-red); }
+.qian-kinds button, .born-grid button { background: var(--om-white); color: var(--om-ink); border: var(--om-line); border-radius: var(--om-r); }
+.stick { background: #e9d3a0; border: var(--om-line); box-shadow: none; }
+.qian-paper { background: var(--om-white); border: var(--om-line); border-radius: 2px; outline: 1.5px solid var(--om-red); outline-offset: -8px; box-shadow: none; }
+.qian-paper.guo, .qian-paper.lao { padding: 24px 22px 20px; }
+.qian-paper .born, .qian-paper .fruit-note, .lao-sec.say { background: var(--om-paper); border-radius: 3px; }
+.qian-paper .fruit-note, .qian-paper .born { background: var(--om-white); border: 1px solid #b7a177; }
+.qian-paper .season.now::before { content: none; }
+.lao-rx { background: var(--om-white); }
+.qian-card, .card-box img { box-shadow: none; border: var(--om-line); border-radius: 2px; }
+
+/* ---------- 人物卡、致謝卡、集章卡 ---------- */
+.profile-layer { background: rgba(43,33,24,.62); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.profile-card, .thanks-card { background: var(--om-paper); border: var(--om-line); border-radius: 2px; box-shadow: none; }
+.profile-tape, .thanks-card .profile-tape { background: rgba(168,67,46,.82); box-shadow: none; }
+.profile-photo { background: var(--om-paper2); border: var(--om-line); }
+.profile-tags li { background: transparent; color: var(--om-ink); border: 1.5px solid var(--om-ink); border-radius: 3px; }
+.profile-motto { background: var(--om-white); border: 1.5px solid var(--om-ink); border-radius: 3px; color: var(--om-ink); rotate: 0deg; }
+.profile-motto::before { color: var(--om-red); }
+.profile-facts div { border-bottom-color: #b7a177; }
+.profile-facts dt { color: var(--om-red); }
+.profile-role, .profile-bio, .profile-bio-h, .profile-src, .thanks-lead, .thanks-source, .thanks-sign { color: var(--om-soft); }
+.thanks-people { background: var(--om-white); border: 1.5px solid var(--om-ink); border-radius: 3px; }
+.thanks-people li { background: var(--om-paper); border: 1.5px solid var(--om-ink); border-radius: 3px; }
+.thanks-eyebrow, .thanks-people p { color: var(--om-red); }
+.card-layer { background: var(--om-paper2); color: var(--om-ink); }
+.card-tip, .card-name { color: var(--om-soft); opacity: 1; }
+.card-name input { background: var(--om-white); color: var(--om-ink); border: 1.5px solid var(--om-ink); border-radius: var(--om-r); }
+.card-name input::placeholder { color: #7a6650; }
